@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Estudiantes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>Registro de Estudiantes</h1>
+        <p>Llena el formulario con tus datos personales</p>
+    </header>
+
+    <main class="contenedor">
+        <form id="formRegistro" autocomplete="off">
+
+            <h2 class="seccion">Datos personales</h2>
+
+            <!-- nombre y apellido en la misma fila -->
+            <div class="fila">
+                <div class="campo">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan">
+                </div>
+                <div class="campo">
+                    <label for="apellido">Apellido *</label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Ej: Pérez">
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo electrónico *</label>
+                <input type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com">
+            </div>
+
+            <div class="campo">
+                <label>Género *</label>
+                <div class="opciones">
+                    <input type="radio" id="generoMasculino" name="genero" value="Masculino">
+                    <label for="generoMasculino">Masculino</label>
+
+                    <input type="radio" id="generoFemenino" name="genero" value="Femenino">
+                    <label for="generoFemenino">Femenino</label>
+
+                    <input type="radio" id="generoOtro" name="genero" value="Otro">
+                    <label for="generoOtro">Otro</label>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="campo">
+                    <label for="telefono">Teléfono *</label>
+                    <input type="number" id="telefono" name="telefono" placeholder="10 dígitos">
+                </div>
+                <div class="campo">
+                    <label for="fechaNacimiento">Fecha de nacimiento *</label>
+                    <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+                </div>
+            </div>
+
+            <h2 class="seccion">Información académica</h2>
+
+            <!-- autocompletado de materias, se hace con JS -->
+            <div class="campo">
+                <label for="materias">Materias</label>
+                <div class="caja-materias" id="cajaMaterias">
+                    <div id="listaMaterias"></div>
+                    <input type="text" id="materias" placeholder="Escribe una materia...">
+                </div>
+                <ul id="sugerencias" class="sugerencias"></ul>
+            </div>
+
+            <div class="campo">
+                <label>Hobbies</label>
+                <div class="opciones">
+                    <input type="checkbox" id="hobbyDeportes" name="hobby" value="Deportes">
+                    <label for="hobbyDeportes">Deportes</label>
+
+                    <input type="checkbox" id="hobbyLectura" name="hobby" value="Lectura">
+                    <label for="hobbyLectura">Lectura</label>
+
+                    <input type="checkbox" id="hobbyMusica" name="hobby" value="Música">
+                    <label for="hobbyMusica">Música</label>
+
+                    <input type="checkbox" id="hobbyVideojuegos" name="hobby" value="Videojuegos">
+                    <label for="hobbyVideojuegos">Videojuegos</label>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="imagen">Foto de perfil</label>
+                <input type="file" id="imagen" name="imagen" accept="image/*">
+                <img id="vistaPrevia" class="vista-previa" alt="vista previa">
+            </div>
+
+            <h2 class="seccion">Dirección</h2>
+
+            <div class="campo">
+                <label for="direccion">Dirección actual</label>
+                <textarea id="direccion" name="direccion" rows="3" placeholder="Calle, número, colonia..."></textarea>
+            </div>
+
+            <div class="fila">
+                <div class="campo">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">-- Selecciona --</option>
+                        <option value="Jalisco">Jalisco</option>
+                        <option value="Nuevo León">Nuevo León</option>
+                        <option value="Ciudad de México">Ciudad de México</option>
+                        <option value="Yucatán">Yucatán</option>
+                        <option value="Puebla">Puebla</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="ciudad">Ciudad</label>
+                    <select id="ciudad" name="ciudad" disabled>
+                        <option value="">-- Primero elige estado --</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="mensajeError" class="error"></p>
+
+            <button type="submit" id="btnEnviar">Enviar</button>
+        </form>
+    </main>
+
+    <!-- ventana que sale cuando se envia el formulario -->
+    <div id="modal" class="modal">
+        <div class="modal-contenido">
+            <h3>¡Registro enviado!</h3>
+            <p>Estos son los datos que llenaste:</p>
+            <table id="tablaResultado"></table>
+            <button type="button" id="btnCerrar">Cerrar</button>
+        </div>
+    </div>
+
+    <footer>
+        Proyecto Final - Programación Web
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

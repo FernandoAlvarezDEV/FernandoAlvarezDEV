@@ -1,0 +1,261 @@
+/* Estilos del formulario de registro */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #eef2f7;
+    color: #333;
+}
+
+.encabezado {
+    background-color: #3b5998;
+    color: white;
+    text-align: center;
+    padding: 30px 10px 60px 10px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.encabezado p {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.contenedor {
+    max-width: 720px;
+    margin: -40px auto 30px auto;
+    background: white;
+    padding: 25px 35px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.seccion {
+    font-size: 17px;
+    color: #3b5998;
+    border-bottom: 2px solid #3b5998;
+    padding-bottom: 4px;
+    margin-top: 25px;
+}
+
+.fila {
+    display: flex;
+    gap: 20px;
+}
+
+.fila .campo {
+    flex: 1;
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo > label {
+    display: block;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3b5998;
+}
+
+textarea {
+    resize: vertical;
+}
+
+select:disabled {
+    background-color: #f1f1f1;
+}
+
+/* radios y checkbox */
+.opciones label {
+    margin-right: 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ---- autocompletado de materias ---- */
+.caja-materias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.caja-materias input {
+    border: none !important;
+    flex: 1;
+    min-width: 150px;
+}
+
+#listaMaterias {
+    display: contents;
+}
+
+.etiqueta {
+    background-color: #dfe6f3;
+    color: #3b5998;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.etiqueta span {
+    margin-left: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.sugerencias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #bbb;
+    border-top: none;
+    display: none;
+}
+
+.sugerencias li {
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sugerencias li:hover {
+    background-color: #dfe6f3;
+}
+
+.vista-previa {
+    display: none;
+    margin-top: 8px;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 14px;
+}
+
+#btnEnviar {
+    background-color: #3b5998;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    font-size: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#btnEnviar:hover {
+    background-color: #2d4373;
+}
+
+/* ---- modal ---- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-contenido h3 {
+    color: #27ae60;
+    margin-top: 0;
+}
+
+#tablaResultado {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+#tablaResultado td {
+    border: 1px solid #ddd;
+    padding: 6px;
+}
+
+#tablaResultado td:first-child {
+    font-weight: 500;
+    background: #f5f5f5;
+    width: 40%;
+}
+
+#btnCerrar {
+    margin-top: 15px;
+    padding: 8px 20px;
+    border: none;
+    background: #3b5998;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    padding-bottom: 20px;
+}
+
+/* para celular */
+@media (max-width: 600px) {
+    .fila {
+        flex-direction: column;
+        gap: 0;
+    }
+    .contenedor {
+        margin: -40px 10px 30px 10px;
+        padding: 20px;
+    }
+}
